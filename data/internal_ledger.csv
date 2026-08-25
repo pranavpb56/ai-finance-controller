@@ -1,0 +1,81 @@
+ledger_id,date,amount,reference,description,counterparty
+LED0054,2026-08-04,27389.57,UTR2607000053,Settlement - Highland Coffee Traders,Highland Coffee Traders
+LED0057,2026-07-11,25858.28,UTR2607000055,Settlement - Zenith Auto Parts (re-entered),Zenith Auto Parts
+LED0058,2026-07-12,30229.76,UTR2607000056,Settlement - Orbit Logistics Pvt Ltd,Orbit Logistics Pvt Ltd
+LED0034,2026-08-05,32013.94,UTR2607000034-A,Partial settlement 1/2 - Highland Coffee Traders,Highland Coffee Traders
+LED0075,2026-08-01,90313.95,INV93136,Settlement - Zenith Auto Parts,Zenith Auto Parts
+LED0029,2026-08-06,163388.3,UTR2607000030,Invoice booked - Zenith Auto Parts,Zenith Auto Parts
+LED0038,2026-08-06,182010.31,UTR2607000038,Gross invoice - Highland Coffee Traders (bank fee deducted),Highland Coffee Traders
+LED0062,2026-08-12,43822.93,JNL4910,Manual journal adjustment - Vertex Components,Vertex Components
+LED0004,2026-08-14,356213.8,UTR2607000006,Settlement - Pinnacle Fintech Solutions,Pinnacle Fintech Solutions
+LED0002,2026-07-17,374450.68,UTR2607000003,Invoice booked - Deccan Agro Exports,Deccan Agro Exports
+LED0018,2026-07-18,293108.82,UTR2607000020,Settlement - Lotus Garments (re-entered),Lotus Garments
+LED0063,2026-07-26,10460.06,JNL5915,Manual journal adjustment - Pinnacle Fintech Solutions,Pinnacle Fintech Solutions
+LED0030,2026-07-26,378178.58,UTR2607000031,Settlement - Ganga Retail Chain,Ganga Retail Chain
+LED0039,2026-07-13,39919.34,UTR2607000039,Settlement - Copper Leaf Interiors,Copper Leaf Interiors
+LED0042,2026-08-13,94832.97,UTR2607000041-A,Partial settlement 1/2 - Bluewave Textiles,Bluewave Textiles
+LED0010,2026-07-10,44340.35,UTR2607000013-B,Partial settlement 2/2 - Titan Freight Carriers,Titan Freight Carriers
+LED0003,2026-07-11,143502.95,UTR2607000005,Settlement - Meridian Consulting,Meridian Consulting
+LED0068,2026-07-19,11991.57,JNL9900,Manual journal adjustment - Meridian Consulting,Meridian Consulting
+LED0016,2026-08-13,275131.04,UTR2607000019,Settlement - Krishna Traders,Krishna Traders
+LED0017,2026-07-18,293108.82,UTR2607000020,Settlement - Lotus Garments,Lotus Garments
+LED0031,2026-07-26,378178.58,UTR2607000031,Settlement - Ganga Retail Chain (re-entered),Ganga Retail Chain
+LED0023,2026-06-30,229403.69,UTR2607000025,Invoice booked - Zenith Auto Parts,Zenith Auto Parts
+LED0024,2026-07-24,334460.07,UTR2607400026,Settlement - Sanghvi Foods,Sanghvi Foods
+LED0072,2026-08-13,76316.45,INV82512,Settlement - Ganga Retail Chain,Ganga Retail Chain
+LED0011,2026-07-17,285044.3,UTR2607000014,Gross invoice - Lotus Garments (bank fee deducted),Lotus Garments
+LED0053,2026-07-19,86246.69,UTR2607000052,Settlement - Vertex Components,Vertex Components
+LED0051,2026-07-11,146804.41,UTR2607000049,Settlement - Bluewave Textiles,Bluewave Textiles
+LED0032,2026-07-29,342305.09,UTR2607000032,Settlement - Meridian Consulting,Meridian Consulting
+LED0035,2026-08-05,58894.14,UTR2607000034-B,Partial settlement 2/2 - Highland Coffee Traders,Highland Coffee Traders
+LED0079,2026-07-01,51324.69,INV81511,Settlement - Lotus Garments,Lotus Garments
+LED0007,2026-07-05,83724.06,UTR2607000011,Settlement - Pinnacle Fintech Solutions,Pinnacle Fintech Solutions
+LED0044,2026-07-13,75923.45,UTR2607000043,Settlement - Deccan Agro Exports,Deccan Agro Exports
+LED0049,2026-08-01,87125.36,UTR2607000048-A,Partial settlement 1/2 - Copper Leaf Interiors,Copper Leaf Interiors
+LED0073,2026-07-18,98891.76,INV93130,Settlement - Nimbus Cloud Services,Nimbus Cloud Services
+LED0046,2026-07-29,307912.35,UTR2607000015,Settlement - Orbit Logistics Pvt Ltd,Orbit Logistics Pvt Ltd
+LED0071,2026-08-12,49004.22,INV24029,Settlement - Ganga Retail Chain,Ganga Retail Chain
+LED0037,2026-08-02,93870.74,UTR2607000036,Settlement - Orbit Logistics Pvt Ltd,Orbit Logistics Pvt Ltd
+LED0012,2026-07-24,86878.86,UTR2607000015,Gross invoice - Aravind Pharma Distributors (bank fee deducted),Aravind Pharma Distributors
+LED0070,2026-08-11,304395.74,INV82692,Settlement - Ganga Retail Chain,Ganga Retail Chain
+LED0048,2026-07-06,352362.96,UTR2607000047,Gross invoice - Krishna Traders (bank fee deducted),Krishna Traders
+LED0013,2026-07-04,327873.12,UTR2607000016,Gross invoice - Orbit Logistics Pvt Ltd (bank fee deducted),Orbit Logistics Pvt Ltd
+LED0009,2026-07-10,59622.15,UTR2607000013-A,Partial settlement 1/2 - Titan Freight Carriers,Titan Freight Carriers
+LED0036,2026-07-12,29808.82,UTR2607000035,Invoice booked - Bluewave Textiles,Bluewave Textiles
+LED0019,2026-07-19,167754.35,UTR2607000021,Settlement - Sanghvi Foods,Sanghvi Foods
+LED0076,2026-08-01,141599.24,INV46265,Settlement - Zenith Auto Parts,Zenith Auto Parts
+LED0065,2026-07-30,38406.08,JNL2638,Manual journal adjustment - Krishna Traders,Krishna Traders
+LED0067,2026-07-23,53209.26,JNL5002,Manual journal adjustment - Nimbus Cloud Services,Nimbus Cloud Services
+LED0027,2026-07-09,100778.06,UTR2607000029-A,Partial settlement 1/2 - Nimbus Cloud Services,Nimbus Cloud Services
+LED0055,2026-07-04,223858.69,UTR2607000054,Settlement - Bluewave Textiles,Bluewave Textiles
+LED0052,2026-08-12,274262.31,UTR2607000051,Settlement - Lotus Garments,Lotus Garments
+LED0069,2026-08-09,295478.93,INV97538,Settlement - Ganga Retail Chain,Ganga Retail Chain
+LED0020,2026-07-15,369443.98,UTR2607000022,Invoice booked - Krishna Traders,Krishna Traders
+LED0064,2026-07-21,55954.04,JNL2188,Manual journal adjustment - Titan Freight Carriers,Titan Freight Carriers
+LED0008,2026-07-14,250617.22,UTR2607000012,Settlement - Skyline Constructions,Skyline Constructions
+LED0060,2026-08-07,227741.94,UTR2707000058,Settlement - Deccan Agro Exports,Deccan Agro Exports
+LED0021,2026-07-07,331379.72,UTR2607000023,Settlement - Zenith Auto Parts,Zenith Auto Parts
+LED0040,2026-07-13,39919.34,UTR2607000039,Settlement - Copper Leaf Interiors (re-entered),Copper Leaf Interiors
+LED0022,2026-08-08,79191.12,UTR2697000024,Settlement - Zenith Auto Parts,Zenith Auto Parts
+LED0059,2026-07-26,49517.42,UTR2607000057,Settlement - Deccan Agro Exports,Deccan Agro Exports
+LED0043,2026-08-13,155039.57,UTR2607000041-B,Partial settlement 2/2 - Bluewave Textiles,Bluewave Textiles
+LED0061,2026-08-06,32798.61,JNL5272,Manual journal adjustment - Highland Coffee Traders,Highland Coffee Traders
+LED0080,2026-07-03,81132.42,INV58393,Settlement - Lotus Garments,Lotus Garments
+LED0028,2026-07-09,151458.37,UTR2607000029-B,Partial settlement 2/2 - Nimbus Cloud Services,Nimbus Cloud Services
+LED0047,2026-08-11,379730.57,UTR2607000046,Settlement - Bluewave Textiles,Bluewave Textiles
+LED0026,2026-07-05,371733.18,UTR2607000028,Settlement - Suryodaya Dairy Ltd,Suryodaya Dairy Ltd
+LED0001,2026-07-24,221295.73,UTR2007000002,Settlement - Rapid Print Solutions,Rapid Print Solutions
+LED0074,2026-07-19,100401.42,INV44600,Settlement - Nimbus Cloud Services,Nimbus Cloud Services
+LED0006,2026-07-15,313102.43,UTR2607000010,Gross invoice - Bluewave Textiles (bank fee deducted),Bluewave Textiles
+LED0033,2026-07-15,88873.85,UTR2607000033,Invoice booked - Sanghvi Foods,Sanghvi Foods
+LED0025,2026-07-15,334192.6,UTR2607000027,Invoice booked - Bluewave Textiles,Bluewave Textiles
+LED0050,2026-08-01,98124.73,UTR2607000048-B,Partial settlement 2/2 - Copper Leaf Interiors,Copper Leaf Interiors
+LED0015,2026-07-17,369139.93,UTR2607000018,Settlement - Zenith Auto Parts,Zenith Auto Parts
+LED0066,2026-08-04,15149.8,JNL5345,Manual journal adjustment - Orbit Logistics Pvt Ltd,Orbit Logistics Pvt Ltd
+LED0078,2026-07-02,114900.65,INV66057,Settlement - Bluewave Textiles,Bluewave Textiles
+LED0041,2026-07-23,163553.77,UTR2607000040,Settlement - Copper Leaf Interiors,Copper Leaf Interiors
+LED0045,2026-07-26,73399.76,UTR2607000044,Invoice booked - Nimbus Cloud Services,Nimbus Cloud Services
+LED0056,2026-07-11,25858.28,UTR2607000055,Settlement - Zenith Auto Parts,Zenith Auto Parts
+LED0077,2026-07-01,113395.83,INV67912,Settlement - Bluewave Textiles,Bluewave Textiles
+LED0014,2026-08-08,28354.65,UTR2607000018,Settlement - Copper Leaf Interiors,Copper Leaf Interiors
+LED0005,2026-08-08,242934.35,UTR2607000007,Settlement - Orbit Logistics Pvt Ltd,Orbit Logistics Pvt Ltd

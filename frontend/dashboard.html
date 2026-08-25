@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Finance Controller — Reconciliation Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0B0A08;
+  --panel:#15130F;
+  --panel-2:#1C1912;
+  --hairline:#2E2A21;
+  --copper:#C2793C;
+  --copper-bright:#E3A458;
+  --amber:#E8B04B;
+  --ink:#EDE6D8;
+  --ink-dim:#A69C89;
+  --ink-faint:#6E6656;
+  --sage:#8A9B6E;
+  --sage-dim:#5E6B4C;
+  --rust:#B25A42;
+  --rust-dim:#7A3D2C;
+  --font-display:'Fraunces', serif;
+  --font-body:'Source Serif 4', serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--void);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.6;
+  padding:0 0 6rem;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 2rem;}
+
+header.top{
+  padding:3.5rem 2rem 2.5rem;
+  border-bottom:1px solid var(--hairline);
+  margin-bottom:3rem;
+}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--copper);
+  margin-bottom:.9rem;
+}
+h1{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(28px,4vw,42px);
+  color:var(--ink);
+  max-width:16ch;
+}
+.sub{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--ink-faint);
+  margin-top:.75rem;
+}
+
+.stamp{
+  position:relative;
+  width:100%;
+  border:1px solid var(--hairline);
+  background:var(--panel);
+  padding:2.5rem 2rem;
+  margin-bottom:1.5rem;
+  display:flex;
+  align-items:center;
+  gap:2.5rem;
+  flex-wrap:wrap;
+}
+.stamp-figure{flex-shrink:0;}
+.stamp-num{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:76px;
+  color:var(--copper-bright);
+  line-height:1;
+}
+.stamp-num small{font-size:32px;font-weight:500;color:var(--copper);}
+.stamp-label{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  margin-top:.5rem;
+}
+.stamp-desc{
+  flex:1;
+  min-width:220px;
+  font-size:15px;
+  color:var(--ink-dim);
+  border-left:1px solid var(--hairline);
+  padding-left:2rem;
+}
+.stamp-desc b{color:var(--ink);font-weight:500;}
+
+.stat-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;
+  background:var(--hairline);
+  border:1px solid var(--hairline);
+  margin-bottom:3rem;
+}
+.stat-cell{
+  background:var(--panel);
+  padding:1.3rem 1.4rem;
+}
+.stat-cell .v{
+  font-family:var(--font-mono);
+  font-size:22px;
+  font-weight:600;
+  color:var(--amber);
+}
+.stat-cell .l{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin-top:.35rem;
+}
+
+section{margin-bottom:3.5rem;}
+h2{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:20px;
+  color:var(--ink);
+  margin-bottom:1.2rem;
+  display:flex;
+  align-items:baseline;
+  gap:.6rem;
+}
+h2 .count{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--ink-faint);
+  font-weight:400;
+}
+
+table.ledger{
+  width:100%;
+  border-collapse:collapse;
+  font-family:var(--font-mono);
+  font-size:13px;
+}
+table.ledger th{
+  text-align:left;
+  font-weight:500;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  border-bottom:1px solid var(--hairline);
+  padding:.6rem .8rem;
+}
+table.ledger td{
+  padding:.65rem .8rem;
+  border-bottom:1px solid var(--hairline);
+  color:var(--ink-dim);
+}
+table.ledger tr:hover td{background:var(--panel);}
+table.ledger td.num{text-align:right;color:var(--ink);}
+.bar-track{
+  width:80px;height:6px;background:var(--panel-2);
+  display:inline-block;vertical-align:middle;position:relative;
+}
+.bar-fill{position:absolute;top:0;left:0;height:100%;background:var(--sage);}
+
+.case{
+  border:1px solid var(--hairline);
+  background:var(--panel);
+  padding:1.3rem 1.5rem;
+  margin-bottom:1px;
+}
+.case-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  margin-bottom:.6rem;
+  flex-wrap:wrap;
+}
+.case-id{font-family:var(--font-mono);font-size:13px;color:var(--copper-bright);}
+.case-amt{font-family:var(--font-mono);font-size:14px;color:var(--ink);}
+.badge{
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:.2rem .55rem;
+  border:1px solid var(--rust-dim);
+  color:var(--rust);
+}
+.badge.dup{border-color:var(--copper);color:var(--copper-bright);}
+.case-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);margin-bottom:.7rem;}
+.case-explain{
+  font-family:var(--font-body);
+  font-size:15px;
+  color:var(--ink-dim);
+  border-left:2px solid var(--copper);
+  padding-left:1rem;
+  font-style:italic;
+}
+.confidence{
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--ink-faint);
+  margin-top:.6rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+footer{
+  border-top:1px solid var(--hairline);
+  margin-top:3rem;
+  padding-top:1.5rem;
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--ink-faint);
+  line-height:1.8;
+}
+footer b{color:var(--ink-dim);font-weight:500;}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">AI Finance Controller — reconciliation loop</div>
+    <h1>Bank statement vs. internal ledger, closed end to end</h1>
+    <div class="sub" id="run-meta"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stamp">
+    <div class="stamp-figure">
+      <div class="stamp-num" id="hero-num">—</div>
+      <div class="stamp-label">Overall accuracy vs. ground truth</div>
+    </div>
+    <div class="stamp-desc" id="hero-desc"></div>
+  </div>
+
+  <div class="stat-row" id="stat-row"></div>
+
+  <section>
+    <h2>Per-scenario breakdown <span class="count" id="scenario-count"></span></h2>
+    <table class="ledger">
+      <thead><tr><th>Scenario</th><th style="text-align:right">Records</th><th style="text-align:right">Correct</th><th>Accuracy</th></tr></thead>
+      <tbody id="scenario-body"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Exception ledger <span class="count" id="exc-count"></span></h2>
+    <div id="exceptions"></div>
+  </section>
+
+  <footer>
+    <b>Methodology.</b> 50+ synthetic bank/ledger records generated with a fixed random seed,
+    covering exact matches, date drift, rounding deltas, reference typos, partial payments,
+    duplicate bookings, missing counterparts, and adversarial same-merchant collisions with
+    intentionally mismatched references. Ground truth is held out from the matching engine
+    and used only for scoring, never for matching. The exception agent runs against Groq's
+    Llama 3.3 70B when GROQ_API_KEY is set, and falls back to deterministic, data-grounded
+    reasoning otherwise — it never fabricates a match. Full source in the repo.
+  </footer>
+</div>
+
+<script>
+const R = {"metrics": {"total_transactions": 69, "matched_count": 59, "match_rate_pct": 85.5, "match_correctness_pct": 100.0, "resolved_correct": 59, "resolved_wrong": 0, "correctly_flagged_exceptions": 6, "missed_matches_flagged_as_exception": 0, "real_duplicates_caught": 4, "overall_accuracy_pct": 100.0, "per_scenario_breakdown": {"clean_exact": {"total": 22, "correct": 22, "accuracy_pct": 100.0}, "same_merchant_collision_hard": {"total": 6, "correct": 6, "accuracy_pct": 100.0}, "missing_counterpart": {"total": 6, "correct": 6, "accuracy_pct": 100.0}, "duplicate_entry": {"total": 4, "correct": 4, "accuracy_pct": 100.0}, "date_drift": {"total": 8, "correct": 8, "accuracy_pct": 100.0}, "partial_payment": {"total": 5, "correct": 5, "accuracy_pct": 100.0}, "same_merchant_collision": {"total": 6, "correct": 6, "accuracy_pct": 100.0}, "amount_rounding": {"total": 6, "correct": 6, "accuracy_pct": 100.0}, "reference_typo": {"total": 6, "correct": 6, "accuracy_pct": 100.0}}}, "throughput": {"total_records": 149, "load_seconds": 0.0026, "match_seconds": 0.0048, "agent_reasoning_seconds": 9.0207, "total_seconds": 9.028, "records_per_second": 16.5}, "matches": [{"bank_id": "BNK0039", "status": "matched_exact", "ledger_ids": ["LED0041"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 163553.77, "bank_counterparty": "Copper Leaf Interiors", "bank_date": "2026-07-23"}, {"bank_id": "BNK0004", "status": "matched_exact", "ledger_ids": ["LED0003"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 143502.95, "bank_counterparty": "Meridian Consulting", "bank_date": "2026-07-11"}, {"bank_id": "BNK0062", "status": "matched_fuzzy", "ledger_ids": ["LED0073"], "score": 86.4, "reason": "best composite match score 86.4/100 within date+amount window", "bank_amount": 98891.76, "bank_counterparty": "Nimbus Cloud Services", "bank_date": "2026-07-18"}, {"bank_id": "BNK0041", "status": "unresolved", "ledger_ids": [], "score": 52.892307692307696, "reason": "no candidate cleared the match threshold", "bank_amount": 305122.49, "bank_counterparty": "Aravind Pharma Distributors", "bank_date": "2026-07-22"}, {"bank_id": "BNK0030", "status": "flagged_duplicate", "ledger_ids": ["LED0030", "LED0031"], "score": 0.0, "reason": "2 ledger entries share this reference - possible double-booking", "bank_amount": 378178.58, "bank_counterparty": "Ganga Retail Chain", "bank_date": "2026-07-26"}, {"bank_id": "BNK0024", "status": "matched_exact", "ledger_ids": ["LED0023"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 229403.69, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-07-01"}, {"bank_id": "BNK0021", "status": "matched_exact", "ledger_ids": ["LED0020"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 369443.98, "bank_counterparty": "Krishna Traders", "bank_date": "2026-07-17"}, {"bank_id": "BNK0026", "status": "matched_exact", "ledger_ids": ["LED0025"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 334192.6, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-16"}, {"bank_id": "BNK0033", "status": "matched_partial", "ledger_ids": ["LED0034", "LED0035"], "score": 90.0, "reason": "two ledger entries sum to the bank amount within tolerance", "bank_amount": 90908.08, "bank_counterparty": "Highland Coffee Traders", "bank_date": "2026-08-05"}, {"bank_id": "BNK0020", "status": "matched_exact", "ledger_ids": ["LED0019"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 167754.35, "bank_counterparty": "Sanghvi Foods", "bank_date": "2026-07-19"}, {"bank_id": "BNK0067", "status": "matched_fuzzy", "ledger_ids": ["LED0078"], "score": 89.3, "reason": "best composite match score 89.3/100 within date+amount window", "bank_amount": 114900.65, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-02"}, {"bank_id": "BNK0049", "status": "unresolved", "ledger_ids": [], "score": 39.609419152276296, "reason": "no candidate cleared the match threshold", "bank_amount": 111611.09, "bank_counterparty": "Pinnacle Fintech Solutions", "bank_date": "2026-07-30"}, {"bank_id": "BNK0066", "status": "matched_fuzzy", "ledger_ids": ["LED0077"], "score": 87.9, "reason": "best composite match score 87.9/100 within date+amount window", "bank_amount": 113395.83, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-01"}, {"bank_id": "BNK0005", "status": "matched_exact", "ledger_ids": ["LED0004"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 356213.8, "bank_counterparty": "Pinnacle Fintech Solutions", "bank_date": "2026-08-14"}, {"bank_id": "BNK0069", "status": "matched_fuzzy", "ledger_ids": ["LED0080"], "score": 85.0, "reason": "best composite match score 85.0/100 within date+amount window", "bank_amount": 81132.42, "bank_counterparty": "Lotus Garments", "bank_date": "2026-07-03"}, {"bank_id": "BNK0032", "status": "matched_exact", "ledger_ids": ["LED0033"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 88873.85, "bank_counterparty": "Sanghvi Foods", "bank_date": "2026-07-16"}, {"bank_id": "BNK0009", "status": "matched_exact", "ledger_ids": ["LED0006"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 313086.87, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-15"}, {"bank_id": "BNK0035", "status": "matched_exact", "ledger_ids": ["LED0037"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 93870.74, "bank_counterparty": "Orbit Logistics Pvt Ltd", "bank_date": "2026-08-02"}, {"bank_id": "BNK0013", "status": "matched_exact", "ledger_ids": ["LED0011"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 285003.69, "bank_counterparty": "Lotus Garments", "bank_date": "2026-07-17"}, {"bank_id": "BNK0031", "status": "matched_exact", "ledger_ids": ["LED0032"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 342305.09, "bank_counterparty": "Meridian Consulting", "bank_date": "2026-07-29"}, {"bank_id": "BNK0001", "status": "matched_fuzzy", "ledger_ids": ["LED0001"], "score": 98.8, "reason": "best composite match score 98.8/100 within date+amount window", "bank_amount": 221295.73, "bank_counterparty": "Rapid Print Solutions", "bank_date": "2026-07-24"}, {"bank_id": "BNK0061", "status": "matched_fuzzy", "ledger_ids": ["LED0072"], "score": 87.9, "reason": "best composite match score 87.9/100 within date+amount window", "bank_amount": 76316.45, "bank_counterparty": "Ganga Retail Chain", "bank_date": "2026-08-13"}, {"bank_id": "BNK0029", "status": "matched_exact", "ledger_ids": ["LED0029"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 163388.3, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-08-08"}, {"bank_id": "BNK0046", "status": "matched_exact", "ledger_ids": ["LED0048"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 352350.8, "bank_counterparty": "Krishna Traders", "bank_date": "2026-07-06"}, {"bank_id": "BNK0064", "status": "matched_fuzzy", "ledger_ids": ["LED0075"], "score": 86.4, "reason": "best composite match score 86.4/100 within date+amount window", "bank_amount": 90313.95, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-08-01"}, {"bank_id": "BNK0015", "status": "matched_exact", "ledger_ids": ["LED0013"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 327844.14, "bank_counterparty": "Orbit Logistics Pvt Ltd", "bank_date": "2026-07-04"}, {"bank_id": "BNK0038", "status": "flagged_duplicate", "ledger_ids": ["LED0039", "LED0040"], "score": 0.0, "reason": "2 ledger entries share this reference - possible double-booking", "bank_amount": 39919.34, "bank_counterparty": "Copper Leaf Interiors", "bank_date": "2026-07-13"}, {"bank_id": "BNK0034", "status": "matched_exact", "ledger_ids": ["LED0036"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 29808.82, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-15"}, {"bank_id": "BNK0008", "status": "unresolved", "ledger_ids": [], "score": 51.646153846153844, "reason": "no candidate cleared the match threshold", "bank_amount": 261572.65, "bank_counterparty": "Lotus Garments", "bank_date": "2026-07-15"}, {"bank_id": "BNK0037", "status": "matched_exact", "ledger_ids": ["LED0038"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 181987.97, "bank_counterparty": "Highland Coffee Traders", "bank_date": "2026-08-06"}, {"bank_id": "BNK0028", "status": "matched_partial", "ledger_ids": ["LED0027", "LED0028"], "score": 90.0, "reason": "two ledger entries sum to the bank amount within tolerance", "bank_amount": 252236.43, "bank_counterparty": "Nimbus Cloud Services", "bank_date": "2026-07-09"}, {"bank_id": "BNK0059", "status": "matched_fuzzy", "ledger_ids": ["LED0070"], "score": 87.9, "reason": "best composite match score 87.9/100 within date+amount window", "bank_amount": 304395.74, "bank_counterparty": "Ganga Retail Chain", "bank_date": "2026-08-11"}, {"bank_id": "BNK0025", "status": "matched_fuzzy", "ledger_ids": ["LED0024"], "score": 98.8, "reason": "best composite match score 98.8/100 within date+amount window", "bank_amount": 334460.07, "bank_counterparty": "Sanghvi Foods", "bank_date": "2026-07-24"}, {"bank_id": "BNK0052", "status": "matched_exact", "ledger_ids": ["LED0054"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 27389.57, "bank_counterparty": "Highland Coffee Traders", "bank_date": "2026-08-04"}, {"bank_id": "BNK0055", "status": "matched_exact", "ledger_ids": ["LED0058"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 30229.76, "bank_counterparty": "Orbit Logistics Pvt Ltd", "bank_date": "2026-07-12"}, {"bank_id": "BNK0018", "status": "matched_exact", "ledger_ids": ["LED0016"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 275131.04, "bank_counterparty": "Krishna Traders", "bank_date": "2026-08-13"}, {"bank_id": "BNK0045", "status": "matched_exact", "ledger_ids": ["LED0047"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 379730.57, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-08-11"}, {"bank_id": "BNK0042", "status": "matched_exact", "ledger_ids": ["LED0044"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 75923.45, "bank_counterparty": "Deccan Agro Exports", "bank_date": "2026-07-13"}, {"bank_id": "BNK0022", "status": "matched_exact", "ledger_ids": ["LED0021"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 331379.72, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-07-07"}, {"bank_id": "BNK0053", "status": "matched_exact", "ledger_ids": ["LED0055"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 223858.69, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-04"}, {"bank_id": "BNK0002", "status": "matched_exact", "ledger_ids": ["LED0002"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 374450.68, "bank_counterparty": "Deccan Agro Exports", "bank_date": "2026-07-19"}, {"bank_id": "BNK0048", "status": "matched_exact", "ledger_ids": ["LED0051"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 146804.41, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-07-11"}, {"bank_id": "BNK0012", "status": "matched_partial", "ledger_ids": ["LED0010", "LED0009"], "score": 90.0, "reason": "two ledger entries sum to the bank amount within tolerance", "bank_amount": 103962.5, "bank_counterparty": "Titan Freight Carriers", "bank_date": "2026-07-10"}, {"bank_id": "BNK0011", "status": "matched_exact", "ledger_ids": ["LED0008"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 250617.22, "bank_counterparty": "Skyline Constructions", "bank_date": "2026-07-14"}, {"bank_id": "BNK0054", "status": "flagged_duplicate", "ledger_ids": ["LED0057", "LED0056"], "score": 0.0, "reason": "2 ledger entries share this reference - possible double-booking", "bank_amount": 25858.28, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-07-11"}, {"bank_id": "BNK0010", "status": "matched_exact", "ledger_ids": ["LED0007"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 83724.06, "bank_counterparty": "Pinnacle Fintech Solutions", "bank_date": "2026-07-05"}, {"bank_id": "BNK0065", "status": "matched_fuzzy", "ledger_ids": ["LED0076"], "score": 87.9, "reason": "best composite match score 87.9/100 within date+amount window", "bank_amount": 141599.24, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-08-01"}, {"bank_id": "BNK0027", "status": "matched_exact", "ledger_ids": ["LED0026"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 371733.18, "bank_counterparty": "Suryodaya Dairy Ltd", "bank_date": "2026-07-05"}, {"bank_id": "BNK0036", "status": "unresolved", "ledger_ids": [], "score": 32.183216783216785, "reason": "no candidate cleared the match threshold", "bank_amount": 206982.34, "bank_counterparty": "Suryodaya Dairy Ltd", "bank_date": "2026-07-14"}, {"bank_id": "BNK0050", "status": "matched_exact", "ledger_ids": ["LED0052"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 274262.31, "bank_counterparty": "Lotus Garments", "bank_date": "2026-08-12"}, {"bank_id": "BNK0057", "status": "matched_fuzzy", "ledger_ids": ["LED0060"], "score": 98.8, "reason": "best composite match score 98.8/100 within date+amount window", "bank_amount": 227741.94, "bank_counterparty": "Deccan Agro Exports", "bank_date": "2026-08-07"}, {"bank_id": "BNK0007", "status": "unresolved", "ledger_ids": [], "score": 0.0, "reason": "no candidate cleared the match threshold", "bank_amount": 178078.71, "bank_counterparty": "Deccan Agro Exports", "bank_date": "2026-07-11"}, {"bank_id": "BNK0043", "status": "matched_exact", "ledger_ids": ["LED0045"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 73399.76, "bank_counterparty": "Nimbus Cloud Services", "bank_date": "2026-07-28"}, {"bank_id": "BNK0016", "status": "matched_fuzzy", "ledger_ids": ["LED0014"], "score": 98.8, "reason": "best composite match score 98.8/100 within date+amount window", "bank_amount": 28354.65, "bank_counterparty": "Copper Leaf Interiors", "bank_date": "2026-08-08"}, {"bank_id": "BNK0044", "status": "matched_fuzzy", "ledger_ids": ["LED0046"], "score": 98.8, "reason": "best composite match score 98.8/100 within date+amount window", "bank_amount": 307912.35, "bank_counterparty": "Orbit Logistics Pvt Ltd", "bank_date": "2026-07-29"}, {"bank_id": "BNK0014", "status": "matched_exact", "ledger_ids": ["LED0012"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 86854.95, "bank_counterparty": "Aravind Pharma Distributors", "bank_date": "2026-07-24"}, {"bank_id": "BNK0023", "status": "matched_fuzzy", "ledger_ids": ["LED0022"], "score": 98.8, "reason": "best composite match score 98.8/100 within date+amount window", "bank_amount": 79191.12, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-08-08"}, {"bank_id": "BNK0063", "status": "matched_fuzzy", "ledger_ids": ["LED0074"], "score": 89.3, "reason": "best composite match score 89.3/100 within date+amount window", "bank_amount": 100401.42, "bank_counterparty": "Nimbus Cloud Services", "bank_date": "2026-07-19"}, {"bank_id": "BNK0003", "status": "unresolved", "ledger_ids": [], "score": 36.542307692307695, "reason": "no candidate cleared the match threshold", "bank_amount": 108879.09, "bank_counterparty": "Sanghvi Foods", "bank_date": "2026-07-25"}, {"bank_id": "BNK0068", "status": "matched_fuzzy", "ledger_ids": ["LED0079"], "score": 85.0, "reason": "best composite match score 85.0/100 within date+amount window", "bank_amount": 51324.69, "bank_counterparty": "Lotus Garments", "bank_date": "2026-07-01"}, {"bank_id": "BNK0051", "status": "matched_exact", "ledger_ids": ["LED0053"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 86246.69, "bank_counterparty": "Vertex Components", "bank_date": "2026-07-19"}, {"bank_id": "BNK0060", "status": "matched_fuzzy", "ledger_ids": ["LED0071"], "score": 87.9, "reason": "best composite match score 87.9/100 within date+amount window", "bank_amount": 49004.22, "bank_counterparty": "Ganga Retail Chain", "bank_date": "2026-08-12"}, {"bank_id": "BNK0058", "status": "matched_fuzzy", "ledger_ids": ["LED0069"], "score": 87.9, "reason": "best composite match score 87.9/100 within date+amount window", "bank_amount": 295478.93, "bank_counterparty": "Ganga Retail Chain", "bank_date": "2026-08-09"}, {"bank_id": "BNK0047", "status": "matched_partial", "ledger_ids": ["LED0049", "LED0050"], "score": 90.0, "reason": "two ledger entries sum to the bank amount within tolerance", "bank_amount": 185250.09, "bank_counterparty": "Copper Leaf Interiors", "bank_date": "2026-08-01"}, {"bank_id": "BNK0040", "status": "matched_partial", "ledger_ids": ["LED0042", "LED0043"], "score": 90.0, "reason": "two ledger entries sum to the bank amount within tolerance", "bank_amount": 249872.54, "bank_counterparty": "Bluewave Textiles", "bank_date": "2026-08-13"}, {"bank_id": "BNK0006", "status": "matched_exact", "ledger_ids": ["LED0005"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 242934.35, "bank_counterparty": "Orbit Logistics Pvt Ltd", "bank_date": "2026-08-08"}, {"bank_id": "BNK0017", "status": "matched_exact", "ledger_ids": ["LED0015"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 369139.93, "bank_counterparty": "Zenith Auto Parts", "bank_date": "2026-07-17"}, {"bank_id": "BNK0056", "status": "matched_exact", "ledger_ids": ["LED0059"], "score": 100.0, "reason": "identical reference and amount within tolerance", "bank_amount": 49517.42, "bank_counterparty": "Deccan Agro Exports", "bank_date": "2026-07-26"}, {"bank_id": "BNK0019", "status": "flagged_duplicate", "ledger_ids": ["LED0018", "LED0017"], "score": 0.0, "reason": "2 ledger entries share this reference - possible double-booking", "bank_amount": 293108.82, "bank_counterparty": "Lotus Garments", "bank_date": "2026-07-18"}], "exceptions": [{"bank_id": "BNK0041", "status": "unresolved", "matcher_note": "no candidate cleared the match threshold", "bank_transaction": {"bank_id": "BNK0041", "date": "2026-07-22", "amount": 305122.49, "reference": "UTR2607000042", "narration": "NEFT PAYMENT RECEIVED ARAVIND PHARMA DISTRIBUTORS", "counterparty": "Aravind Pharma Distributors"}, "candidates_considered": [], "agent_category": "missing_counterpart", "agent_explanation": "The bank statement shows a NEFT receipt from Aravind Pharma Distributors, but there is no corresponding ledger entry for this amount and date, indicating the transaction is missing from the accounting records.", "agent_confidence": "high"}, {"bank_id": "BNK0030", "status": "flagged_duplicate", "matcher_note": "2 ledger entries share this reference - possible double-booking", "bank_transaction": {"bank_id": "BNK0030", "date": "2026-07-26", "amount": 378178.58, "reference": "UTR2607000031", "narration": "ACH CREDIT GANGA RETAIL CHAIN", "counterparty": "Ganga Retail Chain"}, "candidates_considered": [{"ledger_id": "LED0030", "date": "2026-07-26", "amount": 378178.58, "reference": "UTR2607000031", "description": "Settlement - Ganga Retail Chain", "counterparty": "Ganga Retail Chain"}, {"ledger_id": "LED0031", "date": "2026-07-26", "amount": 378178.58, "reference": "UTR2607000031", "description": "Settlement - Ganga Retail Chain (re-entered)", "counterparty": "Ganga Retail Chain"}], "agent_category": "duplicate_booking", "agent_explanation": "Two ledger records (LED0030 and LED0031) have identical date, amount, reference and counterparty, indicating the same transaction was entered twice; reconcile by confirming which entry is correct and removing the duplicate.", "agent_confidence": "high"}, {"bank_id": "BNK0049", "status": "unresolved", "matcher_note": "no candidate cleared the match threshold", "bank_transaction": {"bank_id": "BNK0049", "date": "2026-07-30", "amount": 111611.09, "reference": "UTR2607000050", "narration": "ACH CREDIT PINNACLE FINTECH SOLUTIONS", "counterparty": "Pinnacle Fintech Solutions"}, "candidates_considered": [], "agent_category": "missing_counterpart", "agent_explanation": "The bank credit of $111,611.09 from Pinnacle Fintech Solutions has no corresponding ledger entry, indicating the transaction was not recorded in the accounting system.", "agent_confidence": "high"}, {"bank_id": "BNK0038", "status": "flagged_duplicate", "matcher_note": "2 ledger entries share this reference - possible double-booking", "bank_transaction": {"bank_id": "BNK0038", "date": "2026-07-13", "amount": 39919.34, "reference": "UTR2607000039", "narration": "ACH CREDIT COPPER LEAF INTERIORS", "counterparty": "Copper Leaf Interiors"}, "candidates_considered": [{"ledger_id": "LED0039", "date": "2026-07-13", "amount": 39919.34, "reference": "UTR2607000039", "description": "Settlement - Copper Leaf Interiors", "counterparty": "Copper Leaf Interiors"}, {"ledger_id": "LED0040", "date": "2026-07-13", "amount": 39919.34, "reference": "UTR2607000039", "description": "Settlement - Copper Leaf Interiors (re-entered)", "counterparty": "Copper Leaf Interiors"}], "agent_category": "duplicate_booking", "agent_explanation": "Two ledger records (LED0039 and LED0040) have identical date, amount, reference and counterparty, indicating a possible double entry; review and retain only the correct record.", "agent_confidence": "high"}, {"bank_id": "BNK0008", "status": "unresolved", "matcher_note": "no candidate cleared the match threshold", "bank_transaction": {"bank_id": "BNK0008", "date": "2026-07-15", "amount": 261572.65, "reference": "UTR2607000009", "narration": "ONLINE PAYMENT GATEWAY SETTLEMENT LOTUS GARMENTS", "counterparty": "Lotus Garments"}, "candidates_considered": [], "agent_category": "missing_counterpart", "agent_explanation": "The bank payment of 261,572.65\u202fUSD to Lotus Garments has no corresponding entry in the ledger, so the transaction is missing from the accounting records.", "agent_confidence": "high"}, {"bank_id": "BNK0054", "status": "flagged_duplicate", "matcher_note": "2 ledger entries share this reference - possible double-booking", "bank_transaction": {"bank_id": "BNK0054", "date": "2026-07-11", "amount": 25858.28, "reference": "UTR2607000055", "narration": "CHEQUE CLEARING ZENITH AUTO PARTS", "counterparty": "Zenith Auto Parts"}, "candidates_considered": [{"ledger_id": "LED0057", "date": "2026-07-11", "amount": 25858.28, "reference": "UTR2607000055", "description": "Settlement - Zenith Auto Parts (re-entered)", "counterparty": "Zenith Auto Parts"}, {"ledger_id": "LED0056", "date": "2026-07-11", "amount": 25858.28, "reference": "UTR2607000055", "description": "Settlement - Zenith Auto Parts", "counterparty": "Zenith Auto Parts"}], "agent_category": "duplicate_booking", "agent_explanation": "The bank transaction matches two ledger entries with identical date, amount, reference and counterparty, indicating the same transaction was likely recorded twice in the ledger. Review and delete or consolidate the duplicate entry.", "agent_confidence": "high"}, {"bank_id": "BNK0036", "status": "unresolved", "matcher_note": "no candidate cleared the match threshold", "bank_transaction": {"bank_id": "BNK0036", "date": "2026-07-14", "amount": 206982.34, "reference": "UTR2607000037", "narration": "ACH CREDIT SURYODAYA DAIRY LTD", "counterparty": "Suryodaya Dairy Ltd"}, "candidates_considered": [], "agent_category": "missing_counterpart", "agent_explanation": "No ledger entry matches the ACH credit from Suryodaya Dairy Ltd, indicating the transaction may not have been recorded in the accounting system.", "agent_confidence": "high"}, {"bank_id": "BNK0007", "status": "unresolved", "matcher_note": "no candidate cleared the match threshold", "bank_transaction": {"bank_id": "BNK0007", "date": "2026-07-11", "amount": 178078.71, "reference": "UTR2607000008", "narration": "RTGS SETTLEMENT DECCAN AGRO EXPORTS", "counterparty": "Deccan Agro Exports"}, "candidates_considered": [], "agent_category": "missing_counterpart", "agent_explanation": "The bank transaction has no corresponding ledger entry, indicating that the receipt from Deccan Agro Exports has not been recorded in the accounting system.", "agent_confidence": "high"}, {"bank_id": "BNK0003", "status": "unresolved", "matcher_note": "no candidate cleared the match threshold", "bank_transaction": {"bank_id": "BNK0003", "date": "2026-07-25", "amount": 108879.09, "reference": "UTR2607000004", "narration": "ACH CREDIT SANGHVI FOODS", "counterparty": "Sanghvi Foods"}, "candidates_considered": [], "agent_category": "missing_counterpart", "agent_explanation": "The ACH credit from Sanghvi Foods on 2026-07-25 for 108,879.09 has no matching entry in the ledger, indicating the receipt may not have been recorded; investigate the source, add a ledger posting if valid, or request clarification from the vendor.", "agent_confidence": "high"}, {"bank_id": "BNK0019", "status": "flagged_duplicate", "matcher_note": "2 ledger entries share this reference - possible double-booking", "bank_transaction": {"bank_id": "BNK0019", "date": "2026-07-18", "amount": 293108.82, "reference": "UTR2607000020", "narration": "RTGS SETTLEMENT LOTUS GARMENTS", "counterparty": "Lotus Garments"}, "candidates_considered": [{"ledger_id": "LED0018", "date": "2026-07-18", "amount": 293108.82, "reference": "UTR2607000020", "description": "Settlement - Lotus Garments (re-entered)", "counterparty": "Lotus Garments"}, {"ledger_id": "LED0017", "date": "2026-07-18", "amount": 293108.82, "reference": "UTR2607000020", "description": "Settlement - Lotus Garments", "counterparty": "Lotus Garments"}], "agent_category": "duplicate_booking", "agent_explanation": "Two ledger records (LED0017 and LED0018) match the bank transaction exactly, indicating the same settlement was entered twice; review and retain only the correct entry.", "agent_confidence": "high"}]};
+const m = R.metrics, t = R.throughput;
+
+document.getElementById('run-meta').textContent =
+  `${m.total_transactions} bank transactions · ${t.total_records} total records · ${t.records_per_second.toLocaleString()} records/sec`;
+
+document.getElementById('hero-num').innerHTML = `${Math.round(m.overall_accuracy_pct)}<small>%</small>`;
+document.getElementById('hero-desc').innerHTML =
+  `<b>${m.match_rate_pct}%</b> of transactions were matched outright, at <b>${m.match_correctness_pct}%</b> correctness on those matches. ` +
+  `The remaining <b>${(100 - m.match_rate_pct).toFixed(1)}%</b> were honestly flagged as exceptions rather than forced — ` +
+  `<b>${m.correctly_flagged_exceptions}</b> genuine unmatched items and <b>${m.real_duplicates_caught}</b> real duplicate bookings caught.`;
+
+const stats = [
+  [m.total_transactions, 'Bank transactions'],
+  [m.match_rate_pct + '%', 'Match rate'],
+  [m.match_correctness_pct + '%', 'Match correctness'],
+  [m.resolved_wrong, 'Wrong matches'],
+  [t.records_per_second.toLocaleString(), 'Records / sec'],
+  [t.total_seconds + 's', 'Total run time'],
+];
+document.getElementById('stat-row').innerHTML = stats.map(([v,l]) =>
+  `<div class="stat-cell"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+const scenarios = Object.entries(m.per_scenario_breakdown).sort((a,b) => b[1].total - a[1].total);
+document.getElementById('scenario-count').textContent = `(${scenarios.length} types)`;
+document.getElementById('scenario-body').innerHTML = scenarios.map(([name, s]) => `
+  <tr>
+    <td>${name.replace(/_/g,' ')}</td>
+    <td class="num">${s.total}</td>
+    <td class="num">${s.correct}</td>
+    <td><span class="bar-track"><span class="bar-fill" style="width:${s.accuracy_pct}%"></span></span> ${s.accuracy_pct}%</td>
+  </tr>`).join('');
+
+document.getElementById('exc-count').textContent = `(${R.exceptions.length})`;
+document.getElementById('exceptions').innerHTML = R.exceptions.map(e => `
+  <div class="case">
+    <div class="case-head">
+      <span class="case-id">${e.bank_id}</span>
+      <span class="badge ${e.status === 'flagged_duplicate' ? 'dup' : ''}">${e.status.replace(/_/g,' ')}</span>
+      <span class="case-amt">₹${e.bank_transaction.amount.toLocaleString('en-IN',{minimumFractionDigits:2})}</span>
+    </div>
+    <div class="case-meta">${e.bank_transaction.counterparty} · ${e.bank_transaction.date} · ref ${e.bank_transaction.reference} · category: ${e.agent_category.replace(/_/g,' ')}</div>
+    <div class="case-explain">${e.agent_explanation}</div>
+    <div class="confidence">agent confidence: ${e.agent_confidence}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>

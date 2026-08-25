@@ -1,0 +1,482 @@
+{
+  "BNK0001": {
+    "ledger_ids": [
+      "LED0001"
+    ],
+    "scenario": "reference_typo",
+    "note": "reference has a single manual-entry typo"
+  },
+  "BNK0002": {
+    "ledger_ids": [
+      "LED0002"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 2d before bank settlement"
+  },
+  "BNK0003": {
+    "ledger_ids": [],
+    "scenario": "missing_counterpart",
+    "note": "genuine unmatched item - e.g. bank charge / interest / reversal, no ledger entry exists"
+  },
+  "BNK0004": {
+    "ledger_ids": [
+      "LED0003"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0005": {
+    "ledger_ids": [
+      "LED0004"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0006": {
+    "ledger_ids": [
+      "LED0005"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0007": {
+    "ledger_ids": [],
+    "scenario": "missing_counterpart",
+    "note": "genuine unmatched item - e.g. bank charge / interest / reversal, no ledger entry exists"
+  },
+  "BNK0008": {
+    "ledger_ids": [],
+    "scenario": "missing_counterpart",
+    "note": "genuine unmatched item - e.g. bank charge / interest / reversal, no ledger entry exists"
+  },
+  "BNK0009": {
+    "ledger_ids": [
+      "LED0006"
+    ],
+    "scenario": "amount_rounding",
+    "note": "bank fee of 15.56 explains the 15.56 delta"
+  },
+  "BNK0010": {
+    "ledger_ids": [
+      "LED0007"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0011": {
+    "ledger_ids": [
+      "LED0008"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0012": {
+    "ledger_ids": [
+      "LED0009",
+      "LED0010"
+    ],
+    "scenario": "partial_payment",
+    "note": "invoice settled across two ledger entries that sum to bank amount"
+  },
+  "BNK0013": {
+    "ledger_ids": [
+      "LED0011"
+    ],
+    "scenario": "amount_rounding",
+    "note": "bank fee of 40.61 explains the 40.61 delta"
+  },
+  "BNK0014": {
+    "ledger_ids": [
+      "LED0012"
+    ],
+    "scenario": "amount_rounding",
+    "note": "bank fee of 23.91 explains the 23.91 delta"
+  },
+  "BNK0015": {
+    "ledger_ids": [
+      "LED0013"
+    ],
+    "scenario": "amount_rounding",
+    "note": "bank fee of 28.98 explains the 28.98 delta"
+  },
+  "BNK0016": {
+    "ledger_ids": [
+      "LED0014"
+    ],
+    "scenario": "reference_typo",
+    "note": "reference has a single manual-entry typo"
+  },
+  "BNK0017": {
+    "ledger_ids": [
+      "LED0015"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0018": {
+    "ledger_ids": [
+      "LED0016"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0019": {
+    "ledger_ids": [
+      "LED0017",
+      "LED0018"
+    ],
+    "scenario": "duplicate_entry",
+    "note": "same transaction booked twice in the ledger - bookkeeping error"
+  },
+  "BNK0020": {
+    "ledger_ids": [
+      "LED0019"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0021": {
+    "ledger_ids": [
+      "LED0020"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 2d before bank settlement"
+  },
+  "BNK0022": {
+    "ledger_ids": [
+      "LED0021"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0023": {
+    "ledger_ids": [
+      "LED0022"
+    ],
+    "scenario": "reference_typo",
+    "note": "reference has a single manual-entry typo"
+  },
+  "BNK0024": {
+    "ledger_ids": [
+      "LED0023"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 1d before bank settlement"
+  },
+  "BNK0025": {
+    "ledger_ids": [
+      "LED0024"
+    ],
+    "scenario": "reference_typo",
+    "note": "reference has a single manual-entry typo"
+  },
+  "BNK0026": {
+    "ledger_ids": [
+      "LED0025"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 1d before bank settlement"
+  },
+  "BNK0027": {
+    "ledger_ids": [
+      "LED0026"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0028": {
+    "ledger_ids": [
+      "LED0027",
+      "LED0028"
+    ],
+    "scenario": "partial_payment",
+    "note": "invoice settled across two ledger entries that sum to bank amount"
+  },
+  "BNK0029": {
+    "ledger_ids": [
+      "LED0029"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 2d before bank settlement"
+  },
+  "BNK0030": {
+    "ledger_ids": [
+      "LED0030",
+      "LED0031"
+    ],
+    "scenario": "duplicate_entry",
+    "note": "same transaction booked twice in the ledger - bookkeeping error"
+  },
+  "BNK0031": {
+    "ledger_ids": [
+      "LED0032"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0032": {
+    "ledger_ids": [
+      "LED0033"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 1d before bank settlement"
+  },
+  "BNK0033": {
+    "ledger_ids": [
+      "LED0034",
+      "LED0035"
+    ],
+    "scenario": "partial_payment",
+    "note": "invoice settled across two ledger entries that sum to bank amount"
+  },
+  "BNK0034": {
+    "ledger_ids": [
+      "LED0036"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 3d before bank settlement"
+  },
+  "BNK0035": {
+    "ledger_ids": [
+      "LED0037"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0036": {
+    "ledger_ids": [],
+    "scenario": "missing_counterpart",
+    "note": "genuine unmatched item - e.g. bank charge / interest / reversal, no ledger entry exists"
+  },
+  "BNK0037": {
+    "ledger_ids": [
+      "LED0038"
+    ],
+    "scenario": "amount_rounding",
+    "note": "bank fee of 22.34 explains the 22.34 delta"
+  },
+  "BNK0038": {
+    "ledger_ids": [
+      "LED0039",
+      "LED0040"
+    ],
+    "scenario": "duplicate_entry",
+    "note": "same transaction booked twice in the ledger - bookkeeping error"
+  },
+  "BNK0039": {
+    "ledger_ids": [
+      "LED0041"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0040": {
+    "ledger_ids": [
+      "LED0042",
+      "LED0043"
+    ],
+    "scenario": "partial_payment",
+    "note": "invoice settled across two ledger entries that sum to bank amount"
+  },
+  "BNK0041": {
+    "ledger_ids": [],
+    "scenario": "missing_counterpart",
+    "note": "genuine unmatched item - e.g. bank charge / interest / reversal, no ledger entry exists"
+  },
+  "BNK0042": {
+    "ledger_ids": [
+      "LED0044"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0043": {
+    "ledger_ids": [
+      "LED0045"
+    ],
+    "scenario": "date_drift",
+    "note": "ledger booked 2d before bank settlement"
+  },
+  "BNK0044": {
+    "ledger_ids": [
+      "LED0046"
+    ],
+    "scenario": "reference_typo",
+    "note": "reference has a single manual-entry typo"
+  },
+  "BNK0045": {
+    "ledger_ids": [
+      "LED0047"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0046": {
+    "ledger_ids": [
+      "LED0048"
+    ],
+    "scenario": "amount_rounding",
+    "note": "bank fee of 12.16 explains the 12.16 delta"
+  },
+  "BNK0047": {
+    "ledger_ids": [
+      "LED0049",
+      "LED0050"
+    ],
+    "scenario": "partial_payment",
+    "note": "invoice settled across two ledger entries that sum to bank amount"
+  },
+  "BNK0048": {
+    "ledger_ids": [
+      "LED0051"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0049": {
+    "ledger_ids": [],
+    "scenario": "missing_counterpart",
+    "note": "genuine unmatched item - e.g. bank charge / interest / reversal, no ledger entry exists"
+  },
+  "BNK0050": {
+    "ledger_ids": [
+      "LED0052"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0051": {
+    "ledger_ids": [
+      "LED0053"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0052": {
+    "ledger_ids": [
+      "LED0054"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0053": {
+    "ledger_ids": [
+      "LED0055"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0054": {
+    "ledger_ids": [
+      "LED0056",
+      "LED0057"
+    ],
+    "scenario": "duplicate_entry",
+    "note": "same transaction booked twice in the ledger - bookkeeping error"
+  },
+  "BNK0055": {
+    "ledger_ids": [
+      "LED0058"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0056": {
+    "ledger_ids": [
+      "LED0059"
+    ],
+    "scenario": "clean_exact",
+    "note": "identical reference, date, amount"
+  },
+  "BNK0057": {
+    "ledger_ids": [
+      "LED0060"
+    ],
+    "scenario": "reference_typo",
+    "note": "reference has a single manual-entry typo"
+  },
+  "BNK0058": {
+    "ledger_ids": [
+      "LED0069"
+    ],
+    "scenario": "same_merchant_collision_hard",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts within ~3% of each other, genuinely hard"
+  },
+  "BNK0059": {
+    "ledger_ids": [
+      "LED0070"
+    ],
+    "scenario": "same_merchant_collision_hard",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts within ~3% of each other, genuinely hard"
+  },
+  "BNK0060": {
+    "ledger_ids": [
+      "LED0071"
+    ],
+    "scenario": "same_merchant_collision",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts well separated, should resolve on amount"
+  },
+  "BNK0061": {
+    "ledger_ids": [
+      "LED0072"
+    ],
+    "scenario": "same_merchant_collision",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts well separated, should resolve on amount"
+  },
+  "BNK0062": {
+    "ledger_ids": [
+      "LED0073"
+    ],
+    "scenario": "same_merchant_collision_hard",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts within ~3% of each other, genuinely hard"
+  },
+  "BNK0063": {
+    "ledger_ids": [
+      "LED0074"
+    ],
+    "scenario": "same_merchant_collision_hard",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts within ~3% of each other, genuinely hard"
+  },
+  "BNK0064": {
+    "ledger_ids": [
+      "LED0075"
+    ],
+    "scenario": "same_merchant_collision",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts well separated, should resolve on amount"
+  },
+  "BNK0065": {
+    "ledger_ids": [
+      "LED0076"
+    ],
+    "scenario": "same_merchant_collision",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts well separated, should resolve on amount"
+  },
+  "BNK0066": {
+    "ledger_ids": [
+      "LED0077"
+    ],
+    "scenario": "same_merchant_collision_hard",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts within ~3% of each other, genuinely hard"
+  },
+  "BNK0067": {
+    "ledger_ids": [
+      "LED0078"
+    ],
+    "scenario": "same_merchant_collision_hard",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts within ~3% of each other, genuinely hard"
+  },
+  "BNK0068": {
+    "ledger_ids": [
+      "LED0079"
+    ],
+    "scenario": "same_merchant_collision",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts well separated, should resolve on amount"
+  },
+  "BNK0069": {
+    "ledger_ids": [
+      "LED0080"
+    ],
+    "scenario": "same_merchant_collision",
+    "note": "same merchant, close dates, references intentionally don't line up - amounts well separated, should resolve on amount"
+  }
+}
